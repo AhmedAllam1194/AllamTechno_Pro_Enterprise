@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AllamTechno – تسجيل الدخول</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div id="welcome-splash" class="splash-rect">
+    <div class="splash-card">
+      <img class="splash-logo" src="assets/logo.png" alt="AllamTechno"/>
+      <div class="splash-title">AllamTechno</div>
+      <div class="welcome-msg">أهلاً بك! تم تسجيل الدخول بنجاح، جاري فتح النظام…</div>
+    </div>
+  </div>
+
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-head" style="text-align:center">
+        <img class="login-logo" src="assets/logo.png" alt="AllamTechno">
+        <div class="login-name">AllamTechno</div>
+        <div class="login-sub">نظام إدارة شركة توصيل احترافي</div>
+        <div class="byline">برمجة: المهندس احمد علام</div>
+      </div>
+
+      <label class="field">
+        <span>اسم المستخدم</span>
+        <input id="username" type="text" placeholder="اسم المستخدم" autocomplete="username"/>
+      </label>
+      <label class="field">
+        <span>كلمة المرور</span>
+        <input id="password" type="password" placeholder="•••••••" autocomplete="current-password"/>
+      </label>
+      <button id="loginBtn" class="btn pri">دخول</button>
+      <div id="login-message" class="err-msg" style="display:none"></div>
+      <div class="copy">AllamTechno 2025 ©</div>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    const KEY="AT_USERS";
+    const seed=[
+      {id:1, username:"Ahmedallam", password:"5781829", role:"developer", active:true, display:"المهندس أحمد علام"},
+      {id:2, username:"Admin", password:"102030405060", role:"admin", active:true, display:"Admin"}
+    ];
+    if(!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(seed));
+    window.Users={ all:()=>JSON.parse(localStorage.getItem(KEY)||"[]"),
+      find:(u)=>Users.all().find(x=>x.username.toLowerCase()===String(u||'').toLowerCase())
+    };
+  })();
+  function showSplashThenOpen(){
+    const sp=document.getElementById("welcome-splash");
+    sp.style.display="grid";
+    setTimeout(()=>{ location.href="./app/"; }, 3000);
+  }
+  document.getElementById("loginBtn").onclick = function(){
+    const u=document.getElementById("username").value.trim();
+    const p=document.getElementById("password").value;
+    const rec=Users.find(u);
+    if(rec && rec.active && rec.password===p){
+      sessionStorage.setItem("AT_USER", rec.username);
+      showSplashThenOpen();
+    }else{
+      const m=document.getElementById("login-message");
+      m.textContent="بيانات غير صحيحة أو مستخدم غير مُفعَّل";
+      m.style.display="block";
+    }
+  };
+  </script>
+</body>
+</html>

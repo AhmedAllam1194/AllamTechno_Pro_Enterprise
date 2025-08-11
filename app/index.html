@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AllamTechno – التطبيق</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <style id="theme-vars"></style>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="section">القائمة</div>
+      <div class="nav" id="menu">
+        <div class="item" data-key="dashboard"><button onclick="location.hash='#/dashboard'"><div class="ic">🏠</div>الرئيسية</button></div>
+        <div class="item" data-key="assign"><button onclick="location.hash='#/assign'"><div class="ic">📝</div>إسناد الطلبات</button></div>
+        <div class="item" data-key="orders"><button onclick="location.hash='#/orders'"><div class="ic">📦</div>الطلبات</button></div>
+        <div class="item" data-key="drivers"><button onclick="location.hash='#/drivers'"><div class="ic">🚗</div>السائقون</button></div>
+        <div class="item" data-key="vehicles"><button onclick="location.hash='#/vehicles'"><div class="ic">🚙</div>المركبات والصيانة</button></div>
+        <div class="item" data-key="companies"><button onclick="location.hash='#/companies'"><div class="ic">🏢</div>الشركات</button></div>
+        <div class="item" data-key="accounting"><button onclick="location.hash='#/accounting'"><div class="ic">📊</div>المحاسبة</button></div>
+        <div class="item" data-key="reports"><button onclick="location.hash='#/reports'"><div class="ic">📈</div>التقارير</button></div>
+        <div class="item" id="dev-item" style="display:none" data-key="dev"><button onclick="location.hash='#/dev'"><div class="ic">🧪</div>إعدادات المطوّر</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div><strong>AllamTechno</strong> — نظام إدارة شركة توصيل</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="bell" id="bellBtn">🔔<span class="dot" id="bellDot"></span></div>
+        </div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div class="notif-panel" id="notifPanel">
+    <div class="hd">الإشعارات</div>
+    <div class="items" id="notifItems"></div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <div class="hd" id="modalTitle">عنوان</div>
+      <div class="bd" id="modalBody"></div>
+      <div class="ft"><button class="btn pri" onclick="closeModal()">تم</button><button class="btn" onclick="closeModal()">إلغاء</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

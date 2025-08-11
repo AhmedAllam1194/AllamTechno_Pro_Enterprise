@@ -1,0 +1,84 @@
+
+:root{
+  --bg:#eef2f7; --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e5e7eb;
+  --brand:#6366f1; --brand2:#3b82f6; --accent:#f8fafc; --success:#16a34a; --danger:#ef4444; --warn:#f59e0b;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Tajawal","Noto Kufi Arabic",Arial}
+/* Login */
+.login-wrap{min-height:100dvh;display:grid;place-items:center;background:
+  radial-gradient(1000px 600px at 30% -10%, rgba(99,102,241,.16), transparent 60%),
+  radial-gradient(900px 500px at 120% 110%, rgba(59,130,246,.16), transparent 60%),
+  #eef2f7;}
+.login-card{width:min(540px,94%);background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:22px;padding:24px 22px 18px;
+  box-shadow:0 24px 60px rgba(2,6,23,.15);backdrop-filter: blur(10px);}
+.login-logo{width:160px;height:160px;border-radius:18px;display:block;margin:6px auto 10px auto;box-shadow:0 10px 26px rgba(2,6,23,.18)}
+.login-name{text-align:center;font-size:26px;font-weight:900;margin:6px 0 2px}
+.login-sub{text-align:center;font-size:15px;font-weight:800;color:#334155}
+.byline{text-align:center;font-size:14px;font-weight:800;color:#334155;margin:6px 0 10px}
+.field{display:grid;gap:6px;margin:10px 0}
+.field span{font-size:13px;font-weight:700;color:#475569}
+.field input, .field select, .field textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:#ffffff;color:#0f172a;outline:none}
+.field input::placeholder{color:#94a3b8}
+.btn{padding:10px 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border:0;font-weight:900}
+.btn.ghost{background:#f1f5f9}
+.err-msg{margin-top:10px;background:#fee2e2;border:1px solid #fecaca;color:#991b1b;padding:10px;border-radius:12px}
+.copy{margin-top:12px;text-align:center;color:#94a3b8;font-size:12px}
+
+/* Splash */
+.splash-rect{position:fixed;inset:0;display:none;place-items:center;z-index:9999;
+  background: radial-gradient(900px 500px at 50% -10%, rgba(99,102,241,.12), transparent 60%), rgba(2,6,23,.5);
+  backdrop-filter: blur(10px);}
+.splash-card{width:min(620px,94%);padding:26px;border-radius:18px;background:rgba(255,255,255,.95);border:1px solid #e5e7eb;text-align:center;
+  box-shadow:0 20px 60px rgba(2,6,23,.25);}
+.splash-logo{width:210px;height:210px;border-radius:20px;object-fit:cover;display:block;margin:6px auto 10px}
+.splash-title{font-weight:900;font-size:24px;margin-bottom:6px}
+.welcome-msg{font-weight:900;font-size:18px;color:#334155}
+
+/* Layout */
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100dvh}
+.sidebar{background:linear-gradient(180deg,#ffffff,#f8fafc);border-left:1px solid var(--line);padding:14px;position:sticky;top:0;height:100dvh;overflow:auto}
+.section{margin:10px 0 8px;color:#475569;font-weight:900}
+.nav{display:grid;gap:8px}
+.item>button{width:100%;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.item>button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(2,6,23,.08);border-color:var(--brand2)}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff}
+.main{padding:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.kpi .t{color:#475569;font-size:13px;font-weight:800}
+.kpi .v{font-size:24px;font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(2,6,23,.06);margin-top:12px}
+.card .hd{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:900}
+.card .bd{padding:12px}
+
+/* Tables with "فواصل" (separators) */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px}
+.tbl thead th{font-weight:900;color:#334155;padding:8px}
+.tbl tbody tr{background:var(--card);box-shadow:0 6px 16px rgba(2,6,23,.06)}
+.tbl td{padding:10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tbl td:first-child{border-right:1px solid var(--line);border-top-right-radius:12px;border-bottom-right-radius:12px}
+.tbl td:last-child{border-left:1px solid var(--line);border-top-left-radius:12px;border-bottom-left-radius:12px}
+.tbl .st-ok{background:#ecfeff;border:1px solid #a7f3d0;color:#065f46;padding:4px 10px;border-radius:999px;font-size:12px}
+.tbl .st-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:4px 10px;border-radius:999px;font-size:12px}
+.tbl .st-bad{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;padding:4px 10px;border-radius:999px;font-size:12px}
+.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.filters .full{grid-column:1/-1}
+
+/* Notif */
+.bell{position:relative;cursor:pointer}
+.bell .dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:999px;background:#ef4444;display:none}
+.notif-panel{position:fixed;top:64px;left:16px;width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px rgba(2,6,23,.18);display:none;z-index:9998}
+.notif-panel .hd{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:900}
+.notif-panel .items .item{padding:10px 12px;border-bottom:1px solid var(--line)}
+.notif-panel .items .item:last-child{border-bottom:0}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,.45);backdrop-filter:blur(6px);z-index:10000}
+.modal .box{width:min(560px,94%);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(2,6,23,.25)}
+.modal .box .hd{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:900}
+.modal .box .bd{padding:12px 14px}
+.modal .box .ft{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-start}
+
+@media(max-width:1100px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto}.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}}
